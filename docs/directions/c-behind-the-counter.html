@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C, Behind the counter | Sehat Medical Store</title>
+<style>
+@font-face{font-family:Eczar;src:url(fonts/eczar-latin.woff2);font-weight:400 800;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF}
+@font-face{font-family:Eczar;src:url(fonts/eczar-hindi.woff2);font-weight:400 800;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+25CC}
+@font-face{font-family:Hind;src:url(fonts/hind-400-latin.woff2);font-weight:400;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF}
+@font-face{font-family:Hind;src:url(fonts/hind-600-latin.woff2);font-weight:600;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF}
+@font-face{font-family:Hind;src:url(fonts/hind-400-hindi.woff2);font-weight:400;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+25CC}
+@font-face{font-family:Hind;src:url(fonts/hind-600-hindi.woff2);font-weight:600;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+25CC}
+:root{--wine:#6e1423;--ink:#211a1c;--soft:#5f5558;--hair:#d8d2d4;--low:#8a4b00;--out:#b01e12}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Hind,sans-serif;overflow-wrap:break-word}
+h1,h2,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%}a{color:inherit}
+h1,h2{font-family:Eczar,serif;font-weight:600;line-height:1.18;color:var(--wine);text-wrap:balance}
+b{font-weight:600}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid #1257d6;outline-offset:2px}
+.note{background:#f1eeef;font-size:16px;padding:6px 20px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 22px;background:var(--wine);color:#fff;font:600 18px/1.2 Hind;text-decoration:none;border:0;cursor:pointer}
+/* Photo fills the left half, search sits in the right half */
+.open{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--hair)}
+.open figure{position:relative;background:#161214}.open img{height:100%;min-height:640px;object-fit:cover;object-position:62% 50%}
+.side{display:flex;flex-direction:column;padding:26px 64px 40px}
+.name{font:700 32px/1.1 Eczar,serif;color:var(--ink);text-decoration:none}.name small{display:block;font:400 17px/1.4 Hind;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}nav a{min-height:44px;display:flex;align-items:center;text-underline-offset:5px;text-decoration-color:var(--hair);text-decoration-thickness:2px}
+.mid{margin-block:auto;padding-block:30px}
+h1{font-size:36px}
+label{display:block;font-weight:600;margin-top:22px}
+input{width:100%;height:60px;margin-top:6px;padding:0 16px;border:2px solid var(--wine);border-radius:0;background:#fff;font:400 20px Hind;color:var(--ink)}
+input::placeholder{color:#72676a}
+.mid .btn{margin-top:10px;width:100%;min-height:56px}.fresh{margin-top:10px;color:var(--soft)}
+.hours{border-top:1px solid var(--hair);padding-top:8px}.hours a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.cap{font-size:16px;color:var(--soft);padding-block:8px}
+.med{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.med b{display:block;font-size:19px;line-height:1.35}.what>span{display:block;color:var(--soft);font-size:17px;line-height:1.4}.what .rx{color:var(--ink);font-size:16px}
+.mrp{grid-column:1}.state{grid-column:2;grid-row:1;text-align:right;font-weight:600;line-height:1.4}.state .qty,.state a{display:block;font-weight:400;font-size:16px}.state a{padding-block:11px}
+.low .state{color:var(--low)}.out .state{color:var(--out)}
+.nothing{padding:16px 0;display:grid;gap:4px;justify-items:start}.nothing b{font-size:20px}
+section{padding-block:76px}h2{font-size:31px}
+.people{display:grid;grid-template-columns:300px 1fr;gap:28px 64px;align-items:start}
+.slot{height:372px;border:1px solid var(--soft);background:#f1eeef;display:grid;place-items:center;text-align:center;padding:24px;line-height:1.4}
+.people h2{font-size:34px}.people h2+p{margin-top:6px;font-size:20px}
+.record{margin-top:28px;border-top:2px solid var(--wine)}.record div{display:grid;grid-template-columns:200px 1fr;gap:2px 24px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.record dt{color:var(--soft)}.record dd{font-weight:600;font-size:19px;line-height:1.4}.record dd span{display:block;font-weight:400;font-size:17px;color:var(--soft)}
+.wide img{height:520px;object-fit:cover;object-position:30% 40%}
+.read{max-width:660px;margin-inline:auto}.read p{font-size:20px;margin-top:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px}.cols dl{margin-top:18px}.cols dt{font-weight:600;font-size:20px;margin-top:16px}.cols dd{color:var(--soft)}
+.stock{padding-top:0}.stock ul{border-top:2px solid var(--wine);margin-top:18px;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+.contact{background:var(--wine);color:#fff}.contact h2{color:#fff}.contact .w{display:grid;grid-template-columns:1fr auto;gap:28px 64px;align-items:center}
+.contact p{margin-top:10px;font-size:20px;max-width:36ch}.contact .go{display:grid;gap:10px;min-width:280px}.contact .btn{background:#fff;color:var(--wine)}.contact .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+footer{padding-block:20px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center}footer a{min-height:44px;display:flex;align-items:center}
+@media(max-width:800px){
+  .open{display:flex;flex-direction:column}.side{display:contents}.name{order:0;padding:14px 20px 0;font-size:27px}nav{order:1;padding-inline:20px;margin:0;justify-content:space-between;gap:0 8px}
+  .open figure{order:2}.open img{min-height:0;height:196px;object-position:50% 72%}.open .cap{order:3}.mid{order:3;padding:18px 20px 24px;margin:0}.hours{order:4;margin-inline:20px;padding-bottom:20px}
+  h1{font-size:25px}label{margin-top:10px}input{height:56px;font-size:18px}
+  section{padding-block:48px}h2,.people h2{font-size:27px}
+  .people,.cols,.stock ul,.contact .w{grid-template-columns:1fr}.slot{width:200px;height:248px}
+  .record div{grid-template-columns:1fr}.wide img{height:240px}.read p{font-size:19px}
+}
+</style>
+</head>
+<body>
+<p class="note">Sample details. Photos are stand-ins until the shop sends its own.</p>
+<header class="open">
+  <figure><img src="photos/evening-counter.jpg" alt="Customers at a brightly lit pharmacy counter in the evening" width="1023" height="737"></figure>
+  <div class="side">
+    <a class="name" href="#">Sehat Medical Store<small>Civil Lines, Prayagraj</small></a>
+    <nav aria-label="Main"><a href="#list">Medicines</a><a href="#licence">Licence</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <form class="mid" role="search">
+      <h1>Check the medicine before you leave home</h1>
+      <label for="q">Medicine or salt name</label>
+      <input id="q" type="search" placeholder="For example, paracetamol" autocomplete="off">
+      <button class="btn">Search the list</button>
+      <ul data-results hidden aria-live="polite"></ul>
+      <p class="fresh">12 medicines listed. Updated 28 December 2026.</p>
+    </form>
+    <p class="hours">Open every day, 8 am to 10 pm. <a href="tel:0000000000">Call 00000 00000</a></p>
+  </div>
+</header>
+<p class="w cap">Stand-in photo of a pharmacy in Puttaparthi. These are not our staff.</p>
+<main>
+  <section id="licence"><div class="w people">
+    <div class="slot">Pharmacist's photo goes here</div>
+    <div>
+      <h2>Demo Pharmacist</h2><p>Registered pharmacist at Sehat Medical Store</p>
+      <dl class="record">
+        <div><dt>Registration number</dt><dd>DEMO-REG-0000</dd></div>
+        <div><dt>Drug licence, form 20B</dt><dd>DEMO-20B-000000<span>Valid till 31 March 2029</span></dd></div>
+        <div><dt>Drug licence, form 21B</dt><dd>DEMO-21B-000000<span>Valid till 31 March 2029</span></dd></div>
+        <div><dt>Licence holder</dt><dd>Demo Licence Holder<span>Demo address, Prayagraj, Uttar Pradesh</span></dd></div>
+      </dl>
+    </div>
+  </div></section>
+  <section class="stock" id="list"><div class="w"><h2>On our shelf</h2><ul data-list="6"></ul></div></section>
+  <figure class="wide"><picture><source media="(max-width:800px)" srcset="photos/varanasi-m.jpg"><img src="photos/varanasi.jpg" alt="An older man taking a small bottle from tall wooden shelves" width="1600" height="830" loading="lazy"></picture><figcaption class="w cap">Stand-in photo of a homeopathic pharmacy in Varanasi. This is not our staff.</figcaption></figure>
+  <section id="about"><div class="read w"><h2>Bring the old strip if you have it</h2><p>Spellings are easy to mix up. Bring the prescription or the empty strip and we will match the salt and the strength.</p><p lang="hi">पर्ची या पुरानी स्ट्रिप साथ लाएँ। हम साल्ट और पावर मिलाकर सही दवा देंगे।</p></div></section>
+  <section style="padding-top:0"><div class="w cols">
+    <div><h2>What we do</h2><dl><dt>Home delivery</dt><dd>Send your prescription on WhatsApp and we will tell you the delivery time.</dd><dt>Order on request</dt><dd>If a medicine is out of stock, ask us when it can arrive.</dd><dt>BP and sugar check</dt><dd>Walk in any time during opening hours.</dd></dl></div>
+    <div><h2>Common questions</h2><dl><dt>How often is the medicine list updated?</dt><dd>At least once a week. The date is shown above the list.</dd><dt>Do I need a prescription?</dt><dd>Medicines marked "Prescription needed" are given only against a valid prescription.</dd></dl></div>
+  </div></section>
+  <section class="contact" id="contact"><div class="w"><div><h2>Come to the shop</h2><p>Demo address, Civil Lines, Prayagraj, Uttar Pradesh 211001</p><p>hello@example.com</p></div><div class="go"><a class="btn" href="tel:0000000000">Call 00000 00000</a><a class="btn" href="#contact">WhatsApp</a><a class="btn" href="https://maps.google.com/?q=Civil+Lines+Prayagraj">Get directions</a></div></div></section>
+</main>
+<footer><div class="w"><p>Sehat Medical Store. This website shows stock and licence details. It does not sell medicines online.</p><a href="#">Staff login</a></div></footer>
+<script>
+// Shared by the three design directions. Medicines are the ones in src/data/demo.js, as visitors would see them.
+// n name, g salt, p pack, k type, q quantity, s status, rx prescription, mrp
+const MEDICINES = [
+  { n: 'Amoxicillin 500', g: 'Amoxicillin 500 mg', p: '10 capsules', k: 'Capsule', q: 8, s: 'low', rx: 1, mrp: 80 },
+  { n: 'Azithromycin 500', g: 'Azithromycin 500 mg', p: '3 tablets', k: 'Tablet', q: 35, s: 'ok', rx: 1, mrp: 90 },
+  { n: 'Cetirizine 10', g: 'Cetirizine 10 mg', p: '10 tablets', k: 'Tablet', q: 64, s: 'ok', mrp: 18 },
+  { n: 'Cough Syrup DX', g: 'Dextromethorphan', p: '100 ml bottle', k: 'Syrup', q: 0, s: 'out', rx: 1 },
+  { n: 'Insulin Glargine', g: 'Insulin glargine 100 IU/ml', p: '3 ml cartridge', k: 'Injection', q: 9, s: 'ok', rx: 1, mrp: 610 },
+  { n: 'Metformin 500 SR', g: 'Metformin 500 mg', p: '15 tablets', k: 'Tablet', q: 90, s: 'ok', rx: 1, mrp: 36 },
+  { n: 'ORS Orange', g: 'Oral rehydration salts', p: '21 g sachet', k: 'Sachet', q: 200, s: 'ok', mrp: 22 },
+  { n: 'Pantoprazole 40', g: 'Pantoprazole 40 mg', p: '15 tablets', k: 'Tablet', q: 62, s: 'ok', rx: 1, mrp: 85 },
+  { n: 'Paracetamol 650', g: 'Paracetamol 650 mg', p: '15 tablets', k: 'Tablet', q: 138, s: 'ok', mrp: 30 },
+  { n: 'Povidone Iodine 5%', g: 'Povidone iodine 5% w/w', p: '20 g tube', k: 'Ointment', q: 14, s: 'ok', mrp: 64 },
+  { n: 'Telmisartan 40', g: 'Telmisartan 40 mg', p: '15 tablets', k: 'Tablet', q: 72, s: 'ok', rx: 1, mrp: 72 },
+  { n: 'Vitamin D3 60K', g: 'Cholecalciferol 60,000 IU', p: '4 capsules', k: 'Capsule', q: 26, s: 'ok', mrp: 130 },
+];
+const WORDS = { ok: 'In stock', low: 'Low stock', out: 'Out of stock' };
+const safe = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const row = (m) => `<li class="med ${m.s}">
+  <span class="what"><b>${m.n}</b><span>${m.g}, ${m.p}</span>${m.rx ? '<span class="rx">Prescription needed</span>' : ''}</span>
+  <span class="mrp">${m.mrp ? `MRP ₹${m.mrp}` : ''}</span>
+  <span class="state">${WORDS[m.s]}${m.q ? `<span class="qty">${m.q} left</span>` : '<a href="tel:0000000000">Call to ask</a>'}</span>
+</li>`;
+
+const find = (text) => {
+  const words = text.trim().toLowerCase().split(/\s+/);
+  const first = (m) => (`${m.n} ${m.g}`.toLowerCase().split(/\s+/).some((x) => x.startsWith(words[0])) ? 0 : 1); // a word that starts with the text comes first
+  return MEDICINES.filter((m) => words.every((w) => `${m.n} ${m.g}`.toLowerCase().includes(w))).sort((a, b) => first(a) - first(b));
+};
+const nothing = (text) => `<li class="nothing"><b>"${safe(text.trim())}" is not on our list.</b><span>Check the spelling, or call. We may be able to order it.</span><a class="btn" href="tel:0000000000">Call 00000 00000</a></li>`;
+
+// Fills every <ul data-list="6">, then connects the search box to [data-results].
+document.querySelectorAll('[data-list]').forEach((ul) => { ul.innerHTML = MEDICINES.slice(0, +ul.dataset.list || 99).map(row).join(''); });
+const input = document.querySelector('#q'), results = document.querySelector('[data-results]');
+const filter = results.hasAttribute('data-filter'); // direction B filters the page's own list
+let type = '';
+const show = () => {
+  const text = input.value;
+  if (!filter && text.trim().length < 2) { results.hidden = true; return; }
+  const found = (text.trim() ? find(text) : MEDICINES).filter((m) => !type || m.k === type);
+  results.hidden = false;
+  results.innerHTML = found.length ? (filter ? found : found.slice(0, 5)).map(row).join('') : text.trim() ? nothing(text) : '';
+};
+input.addEventListener('input', show);
+document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); show(); });
+document.querySelectorAll('[data-type]').forEach((b) => b.addEventListener('click', () => {
+  type = b.dataset.type;
+  document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  show();
+}));
+// ?q=... opens the page with a search already typed, used for screenshots
+const start = new URLSearchParams(location.search).get('q');
+if (start) { input.value = start; show(); }
+</script>
+</body>
+</html>

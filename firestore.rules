@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isStaff() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && me().active == true;
+    }
+    function isOwner() { return isStaff() && me().role == 'owner'; }
+    function validMedicine() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.batches is list && d.batches.size() <= 200
+        && d.qty is number && d.qty >= 0;
+    }
+
+    // Shown on the public website
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /publicStock/{doc} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+
+    // Private: holds purchase rates and suppliers
+    match /medicines/{id} {
+      allow read: if isStaff();
+      allow create, update: if isStaff() && validMedicine();
+      allow delete: if isOwner();
+    }
+    // Stock history can be added to, never changed
+    match /movements/{id} {
+      allow read: if isStaff();
+      allow create: if isStaff() && request.resource.data.by == request.auth.token.email;
+      allow update, delete: if false;
+    }
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list: if isOwner();
+      allow create: if isOwner() && request.resource.data.role in ['owner', 'staff'];
+      // The owner cannot lock themselves out
+      allow update: if isOwner() && uid != request.auth.uid
+        && request.resource.data.role in ['owner', 'staff'];
+      allow delete: if false;
+    }
+  }
+}

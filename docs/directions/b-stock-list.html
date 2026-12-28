@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B, Stock list | Sehat Medical Store</title>
+<style>
+@font-face{font-family:Plex;src:url(fonts/plex-400-latin.woff2);font-weight:400;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF}
+@font-face{font-family:Plex;src:url(fonts/plex-600-latin.woff2);font-weight:600;font-display:swap;unicode-range:U+0-2FF,U+2000-20CF}
+@font-face{font-family:Plex;src:url(fonts/plex-400-hindi.woff2);font-weight:400;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;src:url(fonts/plex-600-hindi.woff2);font-weight:600;font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+25CC}
+:root{--blue:#17318c;--pale:#c9d3f5;--ink:#10152b;--soft:#4b526b;--hair:#d3d7e3;--ok:#17318c;--low:#8a4b00;--out:#b3201a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Plex,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%}a{color:inherit}
+h1,h2,b{font-weight:600}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+.note{background:#e8ebf5;font-size:16px;padding:6px 20px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 20px;background:var(--blue);color:#fff;font:600 17px/1.2 Plex;text-decoration:none;border:0;cursor:pointer}
+/* Two columns: who we are on the left, what we have on the right */
+.page{display:grid;grid-template-columns:384px 1fr;grid-template-rows:auto 1fr}
+.who,.papers{background:var(--blue);color:#fff;padding-inline:36px}
+.who{grid-column:1;padding-top:40px}.papers{grid-column:1;padding-block:32px 0;display:flex;flex-direction:column}
+.main{grid-column:2;grid-row:1/3;padding:40px 56px 56px}
+.name{display:block;min-height:44px;font-size:34px;line-height:1.12;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+.who dl{margin-top:22px}.who dt,.papers dt{font-size:16px;color:var(--pale)}.who dd,.papers dd{margin-bottom:14px;line-height:1.4}
+.who .btn{background:#fff;color:var(--blue)}.jump{display:none;min-height:44px;align-items:center;margin-bottom:-8px}.who .go{display:grid;gap:10px;margin-top:22px}.who .btn+.btn{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.papers h2{font-size:22px;padding-top:26px;border-top:1px solid #7f91d6;margin-bottom:14px}
+.papers dd{font-size:18px;font-weight:600}.papers dd span{display:block;font-weight:400;font-size:16px;color:var(--pale)}
+.slot{width:132px;height:164px;border:2px solid var(--pale);display:grid;place-items:center;text-align:center;padding:10px;font-size:16px;line-height:1.35;margin-bottom:16px}
+.main h1{font-size:30px;line-height:1.2;max-width:24ch}
+label{display:block;font-weight:600;margin-top:20px}
+.field{display:flex;margin-top:6px}
+input{flex:1;min-width:0;height:60px;padding:0 16px;border:2px solid var(--ink);border-right:0;border-radius:0;font:400 19px Plex;color:var(--ink);background:#fff}
+input::placeholder{color:#646b82}
+.field .btn{height:60px;background:var(--ink);padding-inline:28px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:20px}
+.types{display:flex;flex-wrap:wrap;gap:0 22px}
+.types button{min-height:46px;padding:0;background:none;border:0;border-bottom:3px solid transparent;font:400 17px Plex;color:var(--ink);cursor:pointer}
+.types button[aria-pressed=true]{font-weight:600;border-color:var(--blue);color:var(--blue)}
+.bar p{color:var(--soft)}
+.rows{border-top:2px solid var(--ink)}
+.med{display:grid;grid-template-columns:1fr 130px 130px;gap:2px 20px;align-items:baseline;padding:11px 0 12px;border-bottom:1px solid var(--hair)}
+.med b{display:block;font-size:19px;line-height:1.3}.what span{color:var(--soft);line-height:1.35}.what .rx{display:block;color:var(--ink);font-size:16px}
+.mrp{text-align:right}.state{text-align:right;font-weight:600;color:var(--ok);line-height:1.35}.state .qty,.state a{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.state a{padding-block:11px;color:var(--ink)}.low .state{color:var(--low)}.out .state{color:var(--out)}
+.nothing{padding:22px 0;display:grid;gap:6px;justify-items:start}.nothing b{font-size:20px}.nothing .btn{margin-top:8px}
+.more{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid var(--ink)}
+.more>div{padding:34px 36px 44px}.more>div+div{border-left:1px solid var(--hair)}
+.more h2{font-size:24px;line-height:1.25;margin-bottom:16px}.more dt{font-weight:600;font-size:18px}.more dd{margin-bottom:16px;color:var(--soft)}.more p+p{margin-top:12px}
+.strip{margin:14px -36px 0;flex:1;min-height:300px;display:flex;flex-direction:column}.strip picture{flex:1;position:relative}.strip img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:78% 50%}.strip figcaption{font-size:16px;color:var(--pale);padding:8px 36px 14px}
+footer{background:var(--ink);color:#fff;padding:18px 36px;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px}footer a{min-height:44px;display:flex;align-items:center}
+@media(max-width:860px){
+  .page{display:block}.who,.papers,.main{padding-inline:20px}
+  .who{padding-block:14px 14px}.name{font-size:25px}.who dl{display:none}.who .go{grid-template-columns:1fr 1fr;margin-top:12px}.who .btn{min-height:46px;padding-inline:10px}
+  .main{padding-block:18px 36px}.main h1{font-size:23px}label{margin-top:10px}input,.field .btn{height:54px}input{font-size:18px}.field .btn{padding-inline:18px}
+  .bar{margin-top:10px}.bar p{order:-1}.types{gap:0 18px;flex-wrap:nowrap;overflow-x:auto;width:100%}.types button{white-space:nowrap}
+  .med{grid-template-columns:1fr auto}.med .mrp{grid-column:1;text-align:left}.med .state{grid-column:2;grid-row:1}
+  .more{grid-template-columns:1fr}.more>div{padding:28px 20px}.more>div+div{border-left:0;border-top:1px solid var(--hair)}
+  .strip{margin-inline:-20px;min-height:260px}.strip figcaption,footer{padding-inline:20px}.papers h2:first-child{border:0;padding-top:0}.who .jump{display:flex}
+}
+</style>
+</head>
+<body>
+<p class="note">Sample details. Photos are stand-ins until the shop sends its own.</p>
+<div class="page">
+  <header class="who">
+    <a class="name" href="#">Sehat Medical Store</a>
+    <dl><dt>Address</dt><dd>Demo address, Civil Lines, Prayagraj, Uttar Pradesh 211001</dd><dt>Open</dt><dd>Every day, 8 am to 10 pm</dd></dl>
+    <div class="go"><a class="btn" href="tel:0000000000">Call 00000 00000</a><a class="btn" href="https://maps.google.com/?q=Civil+Lines+Prayagraj">Get directions</a></div>
+    <a class="jump" href="#licence">Licence and pharmacist</a>
+  </header>
+  <main class="main">
+    <h1>Check the medicine before you leave home</h1>
+    <form role="search">
+      <label for="q">Medicine or salt name</label>
+      <div class="field"><input id="q" type="search" placeholder="For example, paracetamol" autocomplete="off"><button class="btn">Search</button></div>
+    </form>
+    <div class="bar">
+      <div class="types"><button data-type="" aria-pressed="true">All</button><button data-type="Tablet" aria-pressed="false">Tablet</button><button data-type="Capsule" aria-pressed="false">Capsule</button><button data-type="Syrup" aria-pressed="false">Syrup</button><button data-type="Injection" aria-pressed="false">Injection</button><button data-type="Ointment" aria-pressed="false">Ointment</button></div>
+      <p>Updated 28 December 2026</p>
+    </div>
+    <ul class="rows" data-list="12" data-results data-filter aria-live="polite"></ul>
+  </main>
+  <aside class="papers" id="licence">
+    <h2>Drug licence</h2>
+    <dl><dt>Form 20B</dt><dd>DEMO-20B-000000<span>Valid till 31 March 2029</span></dd><dt>Form 21B</dt><dd>DEMO-21B-000000<span>Valid till 31 March 2029</span></dd><dt>Licence holder</dt><dd>Demo Licence Holder<span>Demo address, Prayagraj, Uttar Pradesh</span></dd></dl>
+    <h2>Pharmacist</h2>
+    <div class="slot">Pharmacist's photo goes here</div>
+    <dl><dt>Name</dt><dd>Demo Pharmacist</dd><dt>Registration number</dt><dd>DEMO-REG-0000</dd></dl>
+    <figure class="strip"><picture><source media="(max-width:860px)" srcset="photos/shelves-m.jpg"><img src="photos/shelves.jpg" alt="Shelves packed with medicine boxes and bottles" width="1023" height="576" loading="lazy"></picture><figcaption>Stand-in photo of a medicine shop in India. Your own shelves go here.</figcaption></figure>
+  </aside>
+</div>
+<div class="more">
+  <div><h2>What we do</h2><dl><dt>Home delivery</dt><dd>Send your prescription on WhatsApp and we will tell you the delivery time.</dd><dt>Order on request</dt><dd>If a medicine is out of stock, ask us when it can arrive.</dd><dt>BP and sugar check</dt><dd>Walk in any time during opening hours.</dd></dl></div>
+  <div><h2>Bring the old strip if you have it</h2><p>Spellings are easy to mix up. Bring the prescription or the empty strip and we will match the salt and the strength.</p><p lang="hi">पर्ची या पुरानी स्ट्रिप साथ लाएँ। हम साल्ट और पावर मिलाकर सही दवा देंगे।</p></div>
+  <div><h2>Common questions</h2><dl><dt>How often is the medicine list updated?</dt><dd>At least once a week. The date is shown above the list.</dd><dt>Do I need a prescription?</dt><dd>Medicines marked "Prescription needed" are given only against a valid prescription.</dd></dl></div>
+</div>
+<footer><p>Sehat Medical Store. This website shows stock and licence details. It does not sell medicines online.</p><a href="#">Staff login</a></footer>
+<script>
+// Shared by the three design directions. Medicines are the ones in src/data/demo.js, as visitors would see them.
+// n name, g salt, p pack, k type, q quantity, s status, rx prescription, mrp
+const MEDICINES = [
+  { n: 'Amoxicillin 500', g: 'Amoxicillin 500 mg', p: '10 capsules', k: 'Capsule', q: 8, s: 'low', rx: 1, mrp: 80 },
+  { n: 'Azithromycin 500', g: 'Azithromycin 500 mg', p: '3 tablets', k: 'Tablet', q: 35, s: 'ok', rx: 1, mrp: 90 },
+  { n: 'Cetirizine 10', g: 'Cetirizine 10 mg', p: '10 tablets', k: 'Tablet', q: 64, s: 'ok', mrp: 18 },
+  { n: 'Cough Syrup DX', g: 'Dextromethorphan', p: '100 ml bottle', k: 'Syrup', q: 0, s: 'out', rx: 1 },
+  { n: 'Insulin Glargine', g: 'Insulin glargine 100 IU/ml', p: '3 ml cartridge', k: 'Injection', q: 9, s: 'ok', rx: 1, mrp: 610 },
+  { n: 'Metformin 500 SR', g: 'Metformin 500 mg', p: '15 tablets', k: 'Tablet', q: 90, s: 'ok', rx: 1, mrp: 36 },
+  { n: 'ORS Orange', g: 'Oral rehydration salts', p: '21 g sachet', k: 'Sachet', q: 200, s: 'ok', mrp: 22 },
+  { n: 'Pantoprazole 40', g: 'Pantoprazole 40 mg', p: '15 tablets', k: 'Tablet', q: 62, s: 'ok', rx: 1, mrp: 85 },
+  { n: 'Paracetamol 650', g: 'Paracetamol 650 mg', p: '15 tablets', k: 'Tablet', q: 138, s: 'ok', mrp: 30 },
+  { n: 'Povidone Iodine 5%', g: 'Povidone iodine 5% w/w', p: '20 g tube', k: 'Ointment', q: 14, s: 'ok', mrp: 64 },
+  { n: 'Telmisartan 40', g: 'Telmisartan 40 mg', p: '15 tablets', k: 'Tablet', q: 72, s: 'ok', rx: 1, mrp: 72 },
+  { n: 'Vitamin D3 60K', g: 'Cholecalciferol 60,000 IU', p: '4 capsules', k: 'Capsule', q: 26, s: 'ok', mrp: 130 },
+];
+const WORDS = { ok: 'In stock', low: 'Low stock', out: 'Out of stock' };
+const safe = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const row = (m) => `<li class="med ${m.s}">
+  <span class="what"><b>${m.n}</b><span>${m.g}, ${m.p}</span>${m.rx ? '<span class="rx">Prescription needed</span>' : ''}</span>
+  <span class="mrp">${m.mrp ? `MRP ₹${m.mrp}` : ''}</span>
+  <span class="state">${WORDS[m.s]}${m.q ? `<span class="qty">${m.q} left</span>` : '<a href="tel:0000000000">Call to ask</a>'}</span>
+</li>`;
+
+const find = (text) => {
+  const words = text.trim().toLowerCase().split(/\s+/);
+  const first = (m) => (`${m.n} ${m.g}`.toLowerCase().split(/\s+/).some((x) => x.startsWith(words[0])) ? 0 : 1); // a word that starts with the text comes first
+  return MEDICINES.filter((m) => words.every((w) => `${m.n} ${m.g}`.toLowerCase().includes(w))).sort((a, b) => first(a) - first(b));
+};
+const nothing = (text) => `<li class="nothing"><b>"${safe(text.trim())}" is not on our list.</b><span>Check the spelling, or call. We may be able to order it.</span><a class="btn" href="tel:0000000000">Call 00000 00000</a></li>`;
+
+// Fills every <ul data-list="6">, then connects the search box to [data-results].
+document.querySelectorAll('[data-list]').forEach((ul) => { ul.innerHTML = MEDICINES.slice(0, +ul.dataset.list || 99).map(row).join(''); });
+const input = document.querySelector('#q'), results = document.querySelector('[data-results]');
+const filter = results.hasAttribute('data-filter'); // direction B filters the page's own list
+let type = '';
+const show = () => {
+  const text = input.value;
+  if (!filter && text.trim().length < 2) { results.hidden = true; return; }
+  const found = (text.trim() ? find(text) : MEDICINES).filter((m) => !type || m.k === type);
+  results.hidden = false;
+  results.innerHTML = found.length ? (filter ? found : found.slice(0, 5)).map(row).join('') : text.trim() ? nothing(text) : '';
+};
+input.addEventListener('input', show);
+document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); show(); });
+document.querySelectorAll('[data-type]').forEach((b) => b.addEventListener('click', () => {
+  type = b.dataset.type;
+  document.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  show();
+}));
+// ?q=... opens the page with a search already typed, used for screenshots
+const start = new URLSearchParams(location.search).get('q');
+if (start) { input.value = start; show(); }
+</script>
+</body>
+</html>
