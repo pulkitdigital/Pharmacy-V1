@@ -3,10 +3,10 @@ import { useSearchParams } from 'react-router-dom';
 import { telLink } from '../lib/content.js';
 import { Freshness, NoList, NotFound, SearchForm, StockTable, search } from './stockParts.jsx';
 
-const PAGE = 60;
+const PAGE = 60, FIRST = 12; // One screenful is drawn first, so slow phones show it sooner
 const count = (n) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'medicine' : 'medicines'}`;
 
-export default function Medicines({ c, stock, retry }) {
+export default function Medicines({ c, stock, opening, retry }) {
   // Search and filters live in the page address, so a filtered list can be shared
   const [params, setParams] = useSearchParams();
   const [show, setShow] = useState(PAGE);
@@ -39,7 +39,7 @@ export default function Medicines({ c, stock, retry }) {
               <label className="check"><input type="checkbox" checked={only} onChange={(e) => set('available', e.target.checked ? '1' : '')} />Hide out of stock</label>
             </div>
             {hospital && <p className="rates">PTR is the price this pharmacy paid. PTC is the price you pay. Rates are for the batch being sold now.</p>}
-            {list.length ? <StockTable items={list.slice(0, show)} c={c} hospital={hospital} /> : (
+            {list.length ? <StockTable items={list.slice(0, opening ? FIRST : show)} c={c} hospital={hospital} /> : (
               <div className="nothing"><b>Nothing matches these filters</b><p>{count(found.length)} {text.trim() ? `for "${text.trim()}"` : 'on our list'} without them.</p><button type="button" className="btn" onClick={clearFilters}>Clear the filters</button></div>
             )}
             {list.length > 10 && (

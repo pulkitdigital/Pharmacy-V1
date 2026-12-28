@@ -1,3 +1,5 @@
+import { indiaHour, readHours } from '../lib/hours.js';
+
 // Pictures that explain something, drawn with real text so they stay readable on phones and to screen readers.
 
 const STATES = [['ok', 'In stock'], ['low', 'Low stock'], ['out', 'Out of stock']];
@@ -39,18 +41,6 @@ export function StripGuide() {
     </div></section>
   );
 }
-
-const HOUR = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)/gi;
-/** Reads "Every day, 8 am to 10 pm". Anything less certain returns null, and the hours show as plain text. */
-export function readHours(text) {
-  const line = (text || '').trim();
-  if (!line || /[\n;]/.test(line) || !/^(every ?day|daily|all days|all 7 days|open daily)/i.test(line)) return null;
-  const t = [...line.matchAll(HOUR)].map(([, h, m, half]) => (h % 12) + (m || 0) / 60 + (half.toLowerCase() === 'pm' ? 12 : 0));
-  if (t.length !== 2) return null;
-  const [from, to] = [t[0], t[1] || 24];
-  return to > from ? { from, to } : null;
-}
-export function indiaHour(now = Date.now()) { const d = new Date(now + 5.5 * 36e5); return d.getUTCHours() + d.getUTCMinutes() / 60; }
 
 /** The day as a bar, with the open hours filled and the time now in India. */
 export function DayBar({ timings }) {

@@ -20,12 +20,25 @@ npm run dev
 
 Open the address shown in the terminal. Without Firebase keys the app runs in demo mode: sample data, saved only in your browser.
 
-| Login | Email | Password |
-|---|---|---|
-| Owner | owner@demo.in | demo123 |
-| Staff | staff@demo.in | demo123 |
+### Admin ID and password
 
-These logins do not exist once Firebase is connected. To reset the demo, clear this site's data in the browser.
+Set them in `.env.local`, then restart `npm run dev`:
+
+```
+ADMIN_NAME=Owner
+ADMIN_EMAIL=owner@yourshop.in
+ADMIN_PASSWORD=at least 8 characters
+```
+
+Open `/admin` and log in with them. The password itself never goes into the website files, only a one-way hash of it.
+
+If they are empty, demo mode uses two sample logins: `owner@demo.in` and `staff@demo.in`, both with the password `demo123`.
+
+**Without Firebase, this login is for trying the panel on your own computer.** The data sits in that browser, so the login is not real protection. For a live website, connect Firebase and create the owner with `npm run create-owner` (below).
+
+If `npm run dev` says "Found another Vite dev process", the website is already running. Open the address in that message, or press Ctrl+C in the terminal that runs it and start again.
+
+To reset the demo, clear this site's data in the browser.
 
 ## Set up a new client
 
@@ -35,17 +48,11 @@ These logins do not exist once Firebase is connected. To reset the demo, clear t
 2. Add a **Web app** and copy its config values.
 3. **Firestore Database:** create it in production mode, location `asia-south1` (Mumbai). The location cannot be changed later.
 4. **Authentication:** turn on Email/Password.
-5. **Authentication > Users > Add user:** create the owner's login. Copy its **User UID**.
-6. **Firestore > Start collection** `users`. Use the UID as the document ID and add:
+5. **Project settings > Service accounts > Generate new private key.** Save the file in this folder as `service-account.json`. It is ignored by git. Never upload or share it.
+6. After steps 3 and 4 below, run `npm run create-owner`. It creates the owner's login from `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env.local`. To change the password, edit it there and run the command again. That signs out every device.
+7. Delete `service-account.json` when you are done.
 
-| Field | Type | Value |
-|---|---|---|
-| `name` | string | Owner's name |
-| `email` | string | Owner's email |
-| `role` | string | `owner` |
-| `active` | boolean | `true` |
-
-This is done by hand once. The owner creates all other logins from the admin panel.
+The owner creates all other logins from the admin panel.
 
 ### 2. Cloudinary
 
@@ -57,7 +64,7 @@ Create an **unsigned** upload preset. Allow only `jpg, png, webp` and set a file
 cp .env.example .env.local
 ```
 
-Fill in `.env.local`. It is ignored by git. `VITE_SITE_NAME` and `VITE_SITE_DESCRIPTION` are used for WhatsApp and Google previews, so set them for each client and rebuild if they change.
+Fill in `.env.local`. It is ignored by git. `VITE_SITE_NAME` and `VITE_SITE_DESCRIPTION` are used for WhatsApp and Google previews, so set them for each client and rebuild if they change. The `ADMIN_` values are read only on your computer. Never put `VITE_` in front of them, because that would publish them.
 
 ### 4. Security rules
 
@@ -112,7 +119,11 @@ pharmacy-site/
 ├── firebase.json
 ├── public/
 │   ├── .htaccess         Page addresses on Hostinger
-│   └── demo/             Sample photos, see docs/photos.md
+│   ├── demo/             Sample shop photos, see docs/photos.md
+│   └── types/            Product photos used for every pharmacy
+├── scripts/
+│   ├── adminEnv.js       Reads the admin ID and password from .env.local
+│   └── create-owner.js   Creates the owner's login in Firebase
 ├── src/
 │   ├── main.jsx          Routes
 │   ├── styles.css        The locked website design
@@ -120,11 +131,14 @@ pharmacy-site/
 │   │   ├── Site.jsx      Loading, header, footer, page addresses
 │   │   ├── Home.jsx      Home page
 │   │   ├── Medicines.jsx Medicine list page
-│   │   ├── Pages.jsx     Services, Prescription, About, Contact
+│   │   ├── Pages.jsx     Services, Prescription, About, Contact, Photo credits
 │   │   ├── sections.jsx  Parts used on several pages: photos, licence, hours, questions
-│   │   ├── stockParts.jsx  Medicine rows, cards and list messages
+│   │   ├── infographics.jsx  Stock bar, strip guide, opening hours, storage, prescription guide
+│   │   ├── types.js      Which photo goes with a medicine type or service
+│   │   ├── credits.js    Photographers and licences
+│   │   ├── stockParts.jsx  Medicine rows and list messages
 │   │   ├── Icon.jsx      Line icons
-│   │   └── fonts/        Instrument Serif, Tiro Devanagari and Poppins
+│   │   └── fonts/        Anek, Latin and Devanagari
 │   ├── admin/
 │   │   ├── Admin.jsx     Login, menu, shared data
 │   │   ├── Dashboard.jsx Alerts
@@ -145,18 +159,28 @@ pharmacy-site/
 │   └── lib/
 │       ├── stock.js      All stock rules and import logic
 │       ├── content.js    List of editable fields and limits
+│       ├── hours.js      Reads the opening hours for the Open now bar
 │       └── upload.js     Photo resize and upload
 └── tests/
     ├── stock.test.js     Stock logic
+    ├── admin.test.js     Admin ID and password from env
+    ├── hours.test.js     Opening hours
     └── rules.test.js     Security rules
 ```
 
 **To add an editable field:** add it to `EMPTY` and `GROUPS` in `src/lib/content.js`, then show it in `src/public/` (`Home.jsx`, `Pages.jsx` or `sections.jsx`). The form builds itself.
 
+## Photos and infographics
+
+- Shop photos come from **Website content**. Until the pharmacy adds its own, sample photos show with a note saying so.
+- The medicine type photos match these types: Tablet, Capsule, Syrup, Injection, Sachet, Ointment. Other types still appear in the list and its filter. Add more in `src/public/types.js` and credit them in `credits.js`.
+- The stock bar counts the published list. The "Open now" bar shows only when the hours are one simple line, such as `Every day, 8 am to 10 pm`. Anything else shows as text.
+- Have the pharmacist check the strip, storage and prescription guides before launch.
+
 ## Tests
 
 ```bash
-npm test              # stock logic
+npm test              # stock logic, admin login, opening hours
 npm run test:rules    # security rules; needs Java and firebase-tools
 ```
 

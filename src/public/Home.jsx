@@ -65,7 +65,7 @@ function Find({ c, stock, retry }) {
   );
 }
 
-/** Today's stock as one bar, a photo for each type, then the first rows of the list. */
+/** The published stock as one bar, a photo for each type, then the first rows of the list. */
 function Shelf({ c, stock, retry }) {
   const types = useMemo(() => {
     const n = {};
@@ -75,7 +75,7 @@ function Shelf({ c, stock, retry }) {
   const n = stock.items.length;
   return (
     <section id="list"><div className="w">
-      <div className="heading"><h2>On our shelf today</h2>{stock.state === 'ready' && <StockBar items={stock.items} />}</div>
+      <div className="heading"><h2>On our shelf</h2>{stock.state === 'ready' && <StockBar items={stock.items} />}</div>
       {types.length > 1 && <ul className="types">{types.map((t) => <li key={t.name}><Link to={`/medicines?category=${encodeURIComponent(t.name)}`}><img src={t.photo} alt="" loading="lazy" width="440" height="440" /><b>{t.name}</b><span>{t.here.toLocaleString('en-IN')} of {t.all.toLocaleString('en-IN')} in stock</span></Link></li>)}</ul>}
       {stock.state === 'ready' ? <StockTable items={stock.items.slice(0, SHELF)} c={c} hospital={stock.type === 'hospital'} /> : <NoList stock={stock} c={c} retry={retry} />}
       {n > 0 && <Link className="btn plain" to="/medicines">{n > SHELF ? `See all ${n.toLocaleString('en-IN')} medicines` : 'See the medicine list'}</Link>}

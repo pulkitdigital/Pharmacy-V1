@@ -1,20 +1,38 @@
 # Photos
 
-Every photo below is a **placeholder**. None shows Sehat Medical Store, its staff or its pharmacist. Replace all of them with the pharmacy's own photos before launch.
+None of these photos shows Sehat Medical Store, its staff or its pharmacist. Every credit is also on the website's Photo credits page, from `src/public/credits.js`.
 
-The demo website uses three of them, copied to `public/demo/` as `counter.jpg` (from `counter-wide.jpg`), `shelves.jpg` (from `counter-glass.jpg`) and `inside.jpg` (from `shelves.jpg`). Their credit is shown under each photo. The rest are used only in the design trials in `docs/directions/`, with files in `docs/directions/photos/`. Licences are as listed by Openverse and Wikimedia Commons; check the source page again before publishing any of them.
+## Shop photos: placeholders, replace before launch
 
-| File | Used in | Shows | Author | Licence | Source | Changes made |
-|---|---|---|---|---|---|---|
-| `counter-wide.jpg`, `counter-wide-m.jpg` | A | Two men behind a store counter, Gangtok | flowcomm | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=47396121 | Cropped, resized, brightened |
-| `counter-glass.jpg` | A | Glass counter of the same store | flowcomm | CC BY 2.0 | Same as above | Cropped, resized |
-| `shelves.jpg`, `shelves-m.jpg` | B | Medicine shelves, India | HerryLawford | CC BY 2.0 | https://www.flickr.com/photos/32662631@N00/6779074382 | Resized, mobile copy cropped |
-| `evening-counter.jpg` | C | Pharmacy counter at night, Puttaparthi | HerryLawford | CC BY 2.0 | https://www.flickr.com/photos/32662631@N00/1734138524 | Recompressed |
-| `varanasi.jpg`, `varanasi-m.jpg` | C | A man at a homeopathic pharmacy, Varanasi | Jorge Royan | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=19741729 | Cropped, resized |
+In `public/demo/`. All are cropped or resized.
+
+| File | Shows | Author | Licence | Source |
+|---|---|---|---|---|
+| `shop.jpg`, `shop-m.jpg` | A medicine shop in Kerala | Rathfelder | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Small_pharmacy_in_Kerala.jpg |
+| `dispensing.jpg` | People at work in a pharmacy, Varanasi | Jorge Royan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:India_-_Varanasi_pharmacy_-_0822.jpg |
+| `evening.jpg` | Pharmacy counter at night, Puttaparthi | HerryLawford | CC BY 2.0 | https://www.flickr.com/photos/32662631@N00/1734138524 |
+| `inside.jpg` | Medicine shelves | HerryLawford | CC BY 2.0 | https://www.flickr.com/photos/32662631@N00/6779074382 |
+| `shelves.jpg` | Glass counter, Gangtok | flowcomm | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=47396121 |
+
+## Product photos: part of the design, used for every pharmacy
+
+In `public/types/`. All are cropped and resized. Keep the Photo credits page while they are used.
+
+| File | Author | Licence | Source |
+|---|---|---|---|
+| `tablet.jpg` | Tarasna0922 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Blister_of_tablets.jpg |
+| `capsule.jpg` | Maksym Kozlenko | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Antibiotic_pills.jpg |
+| `syrup.jpg` | Rwebogora | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chest_congestion_syrups.jpg |
+| `injection.jpg` | Marius Vassnes | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Insulatard_insulin_pens.jpg |
+| `sachet.jpg` | James Heilman, MD | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:ORT_saches.JPG |
+| `ointment.jpg` | Cnbrb | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Diprosalic_ointment_tube.jpeg |
+| `bp.jpg` | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Close-up_of_a_woman_using_a_blood_pressure_monitor.jpg |
+
+Some show brand names on the pack. They are there to show the type of medicine, not to advertise the brand.
 
 ## Rules
 
-- These licences require credit. If any of these photos goes on a public page, name the author and licence on that page. For the Varanasi photo, the cropped version must also stay under CC BY-SA.
+- These licences require credit. The website does this on its Photo credits page. Cropped versions of CC BY-SA photos stay under the same licence.
 - The licence covers the photographer's copyright, not the consent of the people in the picture. That is one more reason not to launch with them.
 - Photos with people carry a caption saying they are not our staff.
 - The pharmacist's photo slot stays empty until the real pharmacist's photo arrives. Never fill it with a stock photo.

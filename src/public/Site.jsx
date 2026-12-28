@@ -27,7 +27,7 @@ export default function Site() {
   useEffect(() => { loadShop(); loadStock(); }, [loadShop, loadStock]);
 
   const ready = shop.state === 'ready';
-  const c = ready ? shop.c : { name: import.meta.env.VITE_SITE_NAME };
+  const c = ready ? shop.c : { name: import.meta.env.VITE_SITE_NAME || 'Pharmacy' };
   useEffect(() => {
     if (!ready) return;
     const page = TITLES[pathname.replace(/\/$/, '')];
@@ -48,7 +48,7 @@ export default function Site() {
     return () => clearTimeout(t);
   }, [shown]);
 
-  const page = { c, ready, stock, retry: loadStock };
+  const page = { c, ready, stock, opening, retry: loadStock };
   return (
     <div className={opening ? 'site opening' : 'site'}>
       <a className="skip" href="#main">Skip to content</a>

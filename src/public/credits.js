@@ -7,7 +7,6 @@ export const SHOP = {
   '/demo/inside.jpg': ['Medicine shelves, India', 'HerryLawford', BY2, 'https://www.flickr.com/photos/32662631@N00/6779074382'],
   '/demo/evening.jpg': ['A pharmacy counter in Puttaparthi', 'HerryLawford', BY2, 'https://www.flickr.com/photos/32662631@N00/1734138524', true],
   '/demo/dispensing.jpg': ['A pharmacy in Varanasi', 'Jorge Royan', 'CC BY-SA 3.0', wiki + 'India_-_Varanasi_pharmacy_-_0822.jpg', true],
-  '/demo/counter.jpg': ['A shop counter in Gangtok', 'flowcomm', BY2, 'https://commons.wikimedia.org/w/index.php?curid=47396121', true],
   '/demo/shelves.jpg': ['A glass counter in Gangtok', 'flowcomm', BY2, 'https://commons.wikimedia.org/w/index.php?curid=47396121'],
 };
 /** Product photos that belong to the design, used for every pharmacy. */

@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "create-owner": "node scripts/create-owner.js",
-    "test": "node --test tests/stock.test.js tests/admin.test.js",
+    "test": "node --test tests/stock.test.js tests/admin.test.js tests/hours.test.js",
     "test:rules": "firebase emulators:exec --only firestore --project demo-pharmacy \"node --test tests/rules.test.js\""
   },
   "dependencies": {
