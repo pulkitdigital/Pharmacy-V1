@@ -85,6 +85,7 @@ npm run build
 
 - **Hostinger:** upload everything inside `dist` to `public_html`, including the hidden `.htaccess` file. Without it, `/medicines` and `/admin` show a 404 on refresh.
 - **Firebase Hosting:** `firebase deploy --only hosting`
+- **Vercel:** connect the GitHub repository. Every push to `main` goes live. `vercel.json` sends every page address to the app.
 
 Then add the live domain under **Authentication > Settings > Authorized domains**.
 
@@ -117,6 +118,7 @@ pharmacy-site/
 ├── .env.example          Copy to .env.local for each client
 ├── firestore.rules       Who can read and write what
 ├── firebase.json
+├── vercel.json           Page addresses on Vercel
 ├── public/
 │   ├── .htaccess         Page addresses on Hostinger
 │   ├── demo/             Sample shop photos, see docs/photos.md
