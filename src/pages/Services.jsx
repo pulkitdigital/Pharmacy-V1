@@ -7,6 +7,7 @@ import Photo from '../components/Photo.jsx';
 import QuickLinks from '../components/QuickLinks.jsx';
 import Section from '../components/Section.jsx';
 import VisitSection from '../components/VisitSection.jsx';
+import BpGuide from '../infographics/BpGuide.jsx';
 import FirstAidChecklist from '../tools/FirstAidChecklist.jsx';
 
 const NEEDS = [
@@ -185,6 +186,8 @@ export default function Services() {
           ],
         ]}
       />
+
+      <BpGuide id="bp" />
 
       <Section title="Also on our shelves">
         <ul className="shelf">

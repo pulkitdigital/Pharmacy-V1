@@ -5,6 +5,7 @@ import Hero from '../components/Hero.jsx';
 import { CheckPanel } from '../components/Panels.jsx';
 import QuickLinks from '../components/QuickLinks.jsx';
 import VisitSection from '../components/VisitSection.jsx';
+import DoseChart from '../infographics/DoseChart.jsx';
 import RefillStrip from '../tools/RefillStrip.jsx';
 
 const NEEDED = [
@@ -15,16 +16,10 @@ const NEEDED = [
   ['Doctor’s signature', 'Signed by a registered medical practitioner.'],
 ];
 const SHORT_FORMS = [
-  ['OD', 'Once a day'],
-  ['BD', 'Twice a day'],
-  ['TDS', 'Three times a day'],
-  ['QID', 'Four times a day'],
-  ['HS', 'At bedtime'],
   ['SOS', 'Only when needed'],
   ['AC', 'Before food'],
   ['PC', 'After food'],
   ['STAT', 'Right away'],
-  ['1-0-1', 'Morning and night'],
 ];
 
 function SampleSlip() {
@@ -129,7 +124,8 @@ export default function Prescription() {
 
       <section className="codes" id="codes">
         <h2>What did the doctor write?</h2>
-        <p>Common short forms on Indian prescriptions.</p>
+        <p>Common short forms, shown on a day from 6 am to midnight.</p>
+        <DoseChart />
         <ul>
           {SHORT_FORMS.map(([code, meaning]) => (
             <li key={code}>
@@ -138,7 +134,7 @@ export default function Prescription() {
             </li>
           ))}
         </ul>
-        <p>If you are not sure, ask us or your doctor. Never guess a dose.</p>
+        <p>The hours are examples. If you are not sure, ask us or your doctor. Never guess a dose.</p>
       </section>
 
       <RefillStrip />

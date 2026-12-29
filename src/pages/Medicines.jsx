@@ -1,12 +1,14 @@
 import { Link } from 'react-router';
 import { CardGrid, CardSection, PhotoSection, TickList } from '../components/Cards.jsx';
-import DataTable from '../components/DataTable.jsx';
 import Faq from '../components/Faq.jsx';
 import Hero from '../components/Hero.jsx';
 import { ChoicePanel } from '../components/Panels.jsx';
 import QuickLinks from '../components/QuickLinks.jsx';
 import Section from '../components/Section.jsx';
 import VisitSection from '../components/VisitSection.jsx';
+import MealChart from '../infographics/MealChart.jsx';
+import OpenedChart from '../infographics/OpenedChart.jsx';
+import StorageScale from '../infographics/StorageScale.jsx';
 import MedicineList from '../tools/MedicineList.jsx';
 
 const MARKS = [
@@ -72,14 +74,6 @@ const SCHEDULES = [
     text: 'Two copies of the prescription are needed. The store keeps one for two years.',
   },
 ];
-const TIMES = [
-  ['Empty stomach', 'About 1 hour before food, or 2 hours after.'],
-  ['Before food', 'Around 30 minutes before you eat.'],
-  ['With food', 'During the meal, or straight after it.'],
-  ['After food', 'Within about 30 minutes of finishing.'],
-  ['At bedtime', 'Just before you sleep, with water.'],
-];
-
 function SampleStrip() {
   return (
     <div className="foil" aria-hidden="true">
@@ -159,18 +153,11 @@ export default function Medicines() {
         </div>
       </section>
 
-      <Section title="What does “before food” really mean?">
-        <div className="times" id="times">
-          {TIMES.map(([when, text], i) => (
-            <article key={when}>
-              <b>{when}</b>
-              <p>{text}</p>
-              <i className={`p${i + 1}`} />
-            </article>
-          ))}
-        </div>
+      <Section id="times" title="What does “before food” really mean?">
+        <MealChart />
         <p className="small">
-          General guide only. If your doctor or the label says something different, follow that.
+          General guide only. “At bedtime” means just before you sleep. If your doctor or the label says
+          something different, follow that.
         </p>
       </Section>
 
@@ -188,29 +175,8 @@ export default function Medicines() {
 
       <MedicineList />
 
-      <DataTable
-        id="opened"
-        tone="tint"
-        title="How long can you use it after opening?"
-        lead="The printed expiry date is for a sealed pack. Once opened, many medicines last a shorter time."
-        columns={['Type', 'Usual time after opening', 'What to do']}
-        note={<p className="small">The label on your pack always comes first.</p>}
-        rows={[
-          ['Tablets in a strip', 'Until the printed expiry date', 'Do not cut or empty the strip early'],
-          ['Eye drops', 'Often about 4 weeks', 'Write the opening date on the bottle'],
-          [
-            'Antibiotic syrup mixed with water',
-            'Usually 7 to 14 days',
-            'Ask if it needs the fridge, and shake before use',
-          ],
-          ['Other syrups', 'Varies', 'Look for “use within” on the label'],
-          [
-            'Creams and ointments',
-            'Look for the open-jar symbol',
-            'Throw it away if the smell or colour changes',
-          ],
-        ]}
-      />
+      <OpenedChart />
+      <StorageScale id="store" />
 
       <CardSection
         title="What can clash with a medicine"

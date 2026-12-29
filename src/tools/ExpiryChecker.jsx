@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Photo from '../components/Photo.jsx';
 import { useNow } from '../hooks/useNow.js';
 
 const MONTHS = [
@@ -47,6 +48,7 @@ export default function ExpiryChecker() {
   const result = now && check(now, month, year);
   return (
     <section className="h-exp" id="expiry">
+      <Photo name="strip" alt="Strip of white tablets" width={900} height={760} />
       <div>
         <h2>Is that strip at home still in date?</h2>
         <p>Find “EXP” on the strip and choose the same month and year.</p>

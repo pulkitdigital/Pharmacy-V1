@@ -1,8 +1,8 @@
-import { IconBadge } from './Icon.jsx';
+import { Icon, IconBadge } from './Icon.jsx';
 import Photo from './Photo.jsx';
 import Section from './Section.jsx';
 
-/* One card or step: { icon, title, text } */
+/* One card: { icon, title, text } */
 function CardBody({ icon, title, text }) {
   return (
     <>
@@ -49,7 +49,11 @@ export function Steps({ items, ...section }) {
       <ol className="h-steps">
         {items.map(item => (
           <li key={item.title}>
-            <CardBody {...item} />
+            <h3>
+              <Icon name={item.icon} />
+              {item.title}
+            </h3>
+            <p>{item.text}</p>
           </li>
         ))}
       </ol>

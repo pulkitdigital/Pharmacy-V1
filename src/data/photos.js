@@ -1,5 +1,7 @@
 /* Unsplash photo ids. Replace with real photos of the store when you have them. */
 export const PHOTOS = {
+  store: '1642055514517-7b52288890ec',
+  strip: '1631980837699-be48d6394724',
   shelf: '1580281657527-47f249e8f4df',
   counter: '1576091358783-a212ec293ff3',
   aisle: '1789108978116-2763682414a4',

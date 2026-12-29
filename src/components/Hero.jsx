@@ -50,3 +50,23 @@ export default function Hero({
     </section>
   );
 }
+
+/* Home page opening: text and a panel over a full-width photo */
+export function CoverHero({ id, title, hindi, photo, alt, note, children, panel }) {
+  return (
+    <section className="cover" id={id}>
+      <Photo name={photo} alt={alt} width={1900} height={1100} first />
+      <div>
+        <h1>{title}</h1>
+        {hindi && (
+          <p className="hi" lang="hi">
+            {hindi}
+          </p>
+        )}
+        {children}
+        <p className="cover-note">{note}</p>
+      </div>
+      {panel}
+    </section>
+  );
+}

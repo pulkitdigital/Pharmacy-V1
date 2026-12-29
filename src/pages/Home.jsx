@@ -2,15 +2,17 @@ import { Link } from 'react-router';
 import { CardGrid, PhotoSection, Steps } from '../components/Cards.jsx';
 import EmergencyNumbers from '../components/EmergencyNumbers.jsx';
 import Faq from '../components/Faq.jsx';
-import Hero from '../components/Hero.jsx';
+import { CoverHero } from '../components/Hero.jsx';
 import { Icon } from '../components/Icon.jsx';
 import Photo from '../components/Photo.jsx';
 import QuickLinks from '../components/QuickLinks.jsx';
 import Section from '../components/Section.jsx';
-import { Detail, LicenceCard } from '../components/Store.jsx';
+import { Detail, LicenceCard, OpenStatus } from '../components/Store.jsx';
 import VisitSection from '../components/VisitSection.jsx';
 import { PAYMENTS } from '../data/store.js';
 import { useVisitPlan } from '../hooks/useVisitPlan.js';
+import BpGuide from '../infographics/BpGuide.jsx';
+import StorageScale from '../infographics/StorageScale.jsx';
 import ExpiryChecker from '../tools/ExpiryChecker.jsx';
 import ProductShelf from '../tools/ProductShelf.jsx';
 import TopicPicker from '../tools/TopicPicker.jsx';
@@ -50,22 +52,26 @@ export default function Home() {
   const plan = useVisitPlan();
   return (
     <>
-      <Hero
+      <CoverHero
         id="ask"
         title="Your medicines, checked and explained by a pharmacist"
         hindi="सही दवा, सही सलाह।"
-        photo="counter"
-        alt="Pharmacist explaining a medicine to a customer at the counter"
-        caption={
+        photo="store"
+        alt="Medicine boxes on the shelves of a pharmacy store room"
+        note={
           <>
-            Registered pharmacist: <Detail name="pharmacist" />
+            <span>
+              <OpenStatus />
+            </span>
+            <span>
+              Pharmacist: <Detail name="pharmacist" />
+            </span>
+            <span>
+              Reg. no. <Detail name="registration" />
+            </span>
           </>
         }
-        captionNote={
-          <>
-            Reg. no. <Detail name="registration" />
-          </>
-        }
+        panel={<VisitPlanner plan={plan} />}
       >
         <ul className="points">
           {POINTS.map(p => (
@@ -75,8 +81,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <VisitPlanner plan={plan} />
-      </Hero>
+      </CoverHero>
       <QuickLinks
         label="Quick links"
         links={[
@@ -88,6 +93,7 @@ export default function Home() {
       />
 
       <ProductShelf onAsk={plan.askFor} />
+      <BpGuide />
 
       <PhotoSection photo="shelf" alt="Pharmacist taking a medicine box from a shelf">
         <h2>Ask the pharmacist</h2>
@@ -126,6 +132,7 @@ export default function Home() {
       />
 
       <ExpiryChecker />
+      <StorageScale />
 
       <Section
         title="Tell us first if any of these apply"

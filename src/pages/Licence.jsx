@@ -10,23 +10,41 @@ import { LicenceCard } from '../components/Store.jsx';
 import VisitSection from '../components/VisitSection.jsx';
 import { STORE_NAME } from '../data/store.js';
 
+const BILL_PARTS = [
+  'Store name, address and drug licence number',
+  'Bill number and today’s date',
+  'Batch number and expiry, matching the strip',
+  'Quantity you actually received',
+  'A price no higher than the M.R.P. on the pack',
+];
+
 function SampleBill() {
   return (
     <div className="bill" aria-hidden="true">
       <p className="bhead">
-        <b>{STORE_NAME}</b>Drug licence no. and address
+        <b>
+          <i>1</i>
+          {STORE_NAME}
+        </b>
+        Drug licence no. and address
       </p>
       <p>
-        <span>Bill no. 0001</span>
+        <span>
+          <i>2</i>Bill no. 0001
+        </span>
         <span>12/01/2027</span>
       </p>
       <table>
         <thead>
           <tr>
             <th>Item</th>
-            <th>Batch</th>
+            <th>
+              <i>3</i>Batch
+            </th>
             <th>Exp.</th>
-            <th>Qty</th>
+            <th>
+              <i>4</i>Qty
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -39,7 +57,9 @@ function SampleBill() {
         </tbody>
       </table>
       <p>
-        <span>Total, taxes included</span>
+        <span>
+          <i>5</i>Total, taxes included
+        </span>
         <span>₹ 00.00</span>
       </p>
       <p className="bsign">Pharmacist’s signature</p>
@@ -148,15 +168,11 @@ export default function Licence() {
         <SampleBill />
         <div>
           <h2>What to look for on your bill</h2>
-          <TickList
-            items={[
-              'Store name, address and drug licence number',
-              'Bill number and today’s date',
-              'Batch number and expiry, matching the strip',
-              'Quantity you actually received',
-              'A price no higher than the M.R.P. on the pack',
-            ]}
-          />
+          <ol className="need">
+            {BILL_PARTS.map(part => (
+              <li key={part}>{part}</li>
+            ))}
+          </ol>
           <p className="small">The bill shown is an example.</p>
         </div>
       </section>

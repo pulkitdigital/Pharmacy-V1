@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { CardSection, DarkSection, PhotoCard, PhotoSection, Steps } from '../components/Cards.jsx';
-import DataTable from '../components/DataTable.jsx';
 import Faq from '../components/Faq.jsx';
 import Hero from '../components/Hero.jsx';
 import QuickLinks from '../components/QuickLinks.jsx';
@@ -8,6 +7,18 @@ import Section from '../components/Section.jsx';
 import { Detail, FactList, SampleNote } from '../components/Store.jsx';
 import VisitSection from '../components/VisitSection.jsx';
 import { TEAM } from '../data/store.js';
+
+const DAY = [
+  ['8 am', 'Read the fridge temperature and write it down', 'Cold medicines stay usable'],
+  [
+    '11 am',
+    'Unpack deliveries and match each batch with its bill',
+    'Every strip can be traced to its supplier',
+  ],
+  ['3 pm', 'Go through one shelf for near-expiry packs', 'Old stock leaves before it reaches you'],
+  ['6 pm', 'Busiest hour, with the pharmacist at the front', 'Your questions get answered in the rush too'],
+  ['10 pm', 'Close the registers and lock restricted medicines', 'Records are complete every night'],
+];
 
 const initials = name =>
   name
@@ -100,29 +111,23 @@ export default function About() {
         <SampleNote />
       </Section>
 
-      <DataTable
+      <Section
         id="day"
         tone="tint"
         title="A day at the store"
         lead="What happens behind the counter while you go about yours."
-        columns={['Time', 'What we do', 'Why it matters to you']}
-        note={<SampleNote />}
-        rows={[
-          ['8 am', 'Read the fridge temperature and write it down', 'Cold medicines stay usable'],
-          [
-            '11 am',
-            'Unpack deliveries and match each batch with its bill',
-            'Every strip can be traced to its supplier',
-          ],
-          ['3 pm', 'Go through one shelf for near-expiry packs', 'Old stock leaves before it reaches you'],
-          [
-            '6 pm',
-            'Busiest hour, with the pharmacist at the front',
-            'Your questions get answered in the rush too',
-          ],
-          ['10 pm', 'Close the registers and lock restricted medicines', 'Records are complete every night'],
-        ]}
-      />
+      >
+        <ol className="g-day">
+          {DAY.map(([time, work, why]) => (
+            <li key={time}>
+              <b>{time}</b>
+              <strong>{work}</strong>
+              <p>{why}</p>
+            </li>
+          ))}
+        </ol>
+        <SampleNote />
+      </Section>
 
       <Section id="care" title="How we look after medicines">
         <div className="goods n3">

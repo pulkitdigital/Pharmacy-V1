@@ -1,4 +1,4 @@
-/* A page band with a heading. tone: "tint" (grey) or "warm" (peach) */
+/* A page band with a heading. tone: "tint" (grey) or "warm" (cream) */
 export default function Section({ id, title, lead, tone, className = '', action, children }) {
   const heading = (
     <>
